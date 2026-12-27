@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-xml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Validate Sysmon & Wazuh XML configs
+        run: |
+          python -c "import xml.etree.ElementTree as ET; root = ET.parse('sysmon-config.xml').getroot(); assert root.find('EventFiltering') is not None, 'Missing EventFiltering'; ET.parse('ossec_sysmon_snippet.conf'); print('XML_OK')"
