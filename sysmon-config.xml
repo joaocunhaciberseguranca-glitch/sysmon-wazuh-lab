@@ -1,0 +1,47 @@
+<Sysmon schemaversion="4.81">
+  <!-- Sysmon baseline config for USB, Process Creation & LSASS Visibility -->
+  <!-- Validate schema & apply: sysmon64.exe -accepteula -i sysmon-config.xml -->
+  <EventFiltering>
+    <!-- Event ID 1: ProcessCreate (exclude noisy OS processes as baseline) -->
+    <RuleGroup name="ProcessCreate" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <Image condition="end with">\System32\svchost.exe</Image>
+        <Image condition="end with">\System32\services.exe</Image>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- Event ID 2: FileCreateTime (timestomping detection on removable drives) -->
+    <RuleGroup name="FileCreateTime" groupRelation="or">
+      <FileCreateTime onmatch="include">
+        <TargetFilename condition="begin with">E:\</TargetFilename>
+        <TargetFilename condition="begin with">F:\</TargetFilename>
+        <TargetFilename condition="begin with">G:\</TargetFilename>
+        <TargetFilename condition="begin with">H:\</TargetFilename>
+      </FileCreateTime>
+    </RuleGroup>
+
+    <!-- Event ID 6: DriverLoad (USB-related drivers) -->
+    <RuleGroup name="DriverLoad" groupRelation="or">
+      <DriverLoad onmatch="include">
+        <ImageLoaded condition="contains">USB</ImageLoaded>
+      </DriverLoad>
+    </RuleGroup>
+
+    <!-- Event ID 10: ProcessAccess (LSASS credential access & USB tool monitoring) -->
+    <RuleGroup name="ProcessAccess" groupRelation="or">
+      <ProcessAccess onmatch="include">
+        <TargetImage condition="end with">\lsass.exe</TargetImage>
+      </ProcessAccess>
+    </RuleGroup>
+
+    <!-- Event ID 11: FileCreate (new files written to removable drives E:-H:) -->
+    <RuleGroup name="FileCreate" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="begin with">E:\</TargetFilename>
+        <TargetFilename condition="begin with">F:\</TargetFilename>
+        <TargetFilename condition="begin with">G:\</TargetFilename>
+        <TargetFilename condition="begin with">H:\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

@@ -1,0 +1,12 @@
+# Do NOT commit third-party Sysinternals binaries or local event exports
+*.exe
+*.zip
+*.evtx
+*.log
+Eula.txt
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
