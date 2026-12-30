@@ -26,3 +26,7 @@
 # Check recent events in PowerShell (Event IDs 1, 10, 11)
 Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -MaxEvents 10 | Select-Object TimeCreated, Id, Message
 ```
+
+## Part of the Aegis Open-Source Cyber Defense Suite
+- **[aegis-open](https://github.com/joaocunhaciberseguranca-glitch/aegis-open):** Automatically verifies Sysmon presence (`WIN-SYS-01`), correlates Wazuh alerts in `aegis-open ndr`, uses Sysmon Event IDs `1`, `19`, `20`, `21` alongside `aegis-open hunt`, and audits this repository in CI.
+- **[endpoint-usb-dlp](https://github.com/joaocunhaciberseguranca-glitch/endpoint-usb-dlp)**, **[soc-shield](https://github.com/joaocunhaciberseguranca-glitch/soc-shield)** & **[fortigate-ioc-portal](https://github.com/joaocunhaciberseguranca-glitch/fortigate-ioc-portal):** Companion DLP, privacy-preserving triage, and firewall containment modules.

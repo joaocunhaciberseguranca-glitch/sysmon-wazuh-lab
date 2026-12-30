@@ -10,13 +10,20 @@ jobs:
   validate-xml:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
 
       - name: Validate Sysmon & Wazuh XML configs
         run: |
           python -c "import xml.etree.ElementTree as ET; root = ET.parse('sysmon-config.xml').getroot(); assert root.find('EventFiltering') is not None, 'Missing EventFiltering'; ET.parse('ossec_sysmon_snippet.conf'); print('XML_OK')"
+
+      - name: Run aegis-open White-Box Security Audit (SARIF 2.1.0)
+        uses: joaocunhaciberseguranca-glitch/aegis-open@main
+        with:
+          path: "."
+          fail-on-high: "true"
+          sarif-file: "aegis-code-audit.sarif"
