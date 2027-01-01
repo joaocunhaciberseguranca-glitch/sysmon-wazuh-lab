@@ -1,6 +1,7 @@
 # `sysmon-wazuh-lab` — Validated Sysmon v15 & Wazuh EventChannel Baseline (`v1.0.0`)
 
 [![CI](https://github.com/joaocunhaciberseguranca-glitch/sysmon-wazuh-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/joaocunhaciberseguranca-glitch/sysmon-wazuh-lab/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19139/badge)](https://www.bestpractices.dev/projects/19139)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 > **Governance & Docs:** [SECURITY.md](./SECURITY.md) · [CHANGELOG.md](./CHANGELOG.md) · [CONTRIBUTING.md](./CONTRIBUTING.md)
